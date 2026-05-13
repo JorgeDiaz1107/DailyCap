@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mi Balance - Control de Gastos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>💰 Mi Balance Inteligente</h1>
+        <p class="subtitulo">Controla tus gastos según tu frecuencia de pago y divisa</p>
+
+        <!-- Panel de configuración -->
+        <div class="config-section">
+            <div class="config-row">
+                <div class="config-item">
+                    <label>🌍 Divisa:</label>
+                    <select id="divisa">
+                        <option value="USD">🇺🇸 USD - Dólar</option>
+                        <option value="MXN">🇲🇽 MXN - Peso mexicano</option>
+                        <option value="CAD">🇨🇦 CAD - Dólar canadiense</option>
+                        <option value="EUR">🇪🇺 EUR - Euro</option>
+                        <option value="BRL">🇧🇷 BRL - Real brasileño</option>
+                        <option value="GBP">🇬🇧 GBP - Libra esterlina</option>
+                        <option value="ARS">🇦🇷 ARS - Peso argentino</option>
+                        <option value="CLP">🇨🇱 CLP - Peso chileno</option>
+                        <option value="COP">🇨🇴 COP - Peso colombiano</option>
+                        <option value="PEN">🇵🇪 PEN - Sol peruano</option>
+                    </select>
+                </div>
+                <div class="config-item">
+                    <label>📅 Frecuencia de pago:</label>
+                    <select id="frecuencia">
+                        <option value="7">Semanal (cada 7 días)</option>
+                        <option value="15">Quincenal (cada 15 días)</option>
+                        <option value="30">Mensual (cada 30 días)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjeta 1: Saldo de hoy -->
+        <div class="card balance-card">
+            <h2>💵 Saldo del día</h2>
+            <div class="numero" id="saldoHoy">0.00</div>
+            <span class="moneda" id="monedaSaldo">USD</span>
+        </div>
+
+        <!-- Tarjeta 2: Total acumulado -->
+        <div class="card total-card">
+            <h2>🏦 Total acumulado en tu cuenta</h2>
+            <div class="numero" id="totalCuenta">0.00</div>
+            <span class="moneda" id="monedaTotal">USD</span>
+            <div id="totalDetalle"></div>
+        </div>
+
+        <!-- Tarjeta 3: Gasto de mañana -->
+        <div class="card alert-card" id="alertCard">
+            <h2 id="tituloGasto">✨ Puedes gastar MAÑANA sin culpa</h2>
+            <div class="numero" id="gastarManana">0.00</div>
+            <span class="moneda" id="monedaGasto">USD</span>
+            <div id="alertaTexto"></div>
+            <div id="diasRestantesInfo" class="dias-info"></div>
+        </div>
+
+        <!-- Formulario -->
+        <div class="form-section">
+            <h3>📝 Registrar movimiento de hoy</h3>
+            
+            <label>💰 Ingreso principal (sueldo/nómina):</label>
+            <input type="number" id="ingresoPrincipal" placeholder="Ej: 1500" step="0.01">
+            <small style="font-size: 11px; color: #888;">⚠️ Este ingreso reinicia el ciclo de pago</small>
+
+            <label>✨ Ingreso extra (ventas, reembolsos, amigos):</label>
+            <input type="number" id="ingresoExtra" placeholder="Ej: 50" step="0.01">
+            <small style="font-size: 11px; color: #888;">✅ Este NO reinicia el ciclo de pago</small>
+
+            <label>🏠 Gastos fijos:</label>
+            <input type="number" id="gastosFijos" placeholder="Ej: 20" step="0.01">
+
+            <label>🍕 Gastos variables:</label>
+            <input type="number" id="gastosVariables" placeholder="Ej: 15" step="0.01">
+
+            <label>🐷 Ahorro forzado:</label>
+            <input type="number" id="ahorro" placeholder="Ej: 5" step="0.01">
+
+            <button onclick="calcular()">📊 Actualizar mi balance</button>
+            
+            <button onclick="reiniciarTodo()" id="btnReiniciar">🔄 Reiniciar todos los datos</button>
+        </div>
+
+        <!-- Historial completo -->
+        <div class="historial">
+            <h3>📆 Historial completo de movimientos</h3>
+            <div class="tabla-historial">
+                <div class="fila cabecera">
+                    <div class="col-fecha">Fecha</div>
+                    <div class="col-ingreso">💵 Ingreso</div>
+                    <div class="col-fijos">🏠 Fijos</div>
+                    <div class="col-variables">🍕 Variables</div>
+                    <div class="col-ahorro">🐷 Ahorro</div>
+                    <div class="col-saldo">💰 Saldo día</div>
+                </div>
+                <div id="listaMovimientos">
+                    <div class="fila vacio">No hay movimientos registrados</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

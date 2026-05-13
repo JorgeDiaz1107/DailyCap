@@ -1,0 +1,264 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 16px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h1 {
+    color: white;
+    text-align: center;
+    margin-bottom: 8px;
+    font-size: 1.6rem;
+}
+
+.subtitulo {
+    color: rgba(255,255,255,0.9);
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+}
+
+.config-section {
+    background: rgba(255,255,255,0.95);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.config-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.config-item {
+    flex: 1;
+    min-width: 140px;
+}
+
+.config-item label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #555;
+    font-size: 0.85rem;
+}
+
+.config-item select {
+    width: 100%;
+    padding: 8px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 14px;
+    background: white;
+    cursor: pointer;
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.balance-card {
+    border-bottom: 4px solid #4CAF50;
+}
+
+.total-card {
+    border-bottom: 4px solid #2196F3;
+}
+
+.alert-card {
+    border-bottom: 4px solid #FF9800;
+}
+
+.card h2 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.numero {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 10px 0;
+    color: #333;
+}
+
+@media (min-width: 600px) {
+    .numero {
+        font-size: 48px;
+    }
+    .card h2 {
+        font-size: 1.3rem;
+    }
+    body {
+        padding: 20px;
+    }
+}
+
+.moneda {
+    font-size: 18px;
+    color: #666;
+    margin-left: 3px;
+}
+
+.dias-info {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #666;
+    background: #f5f5f5;
+    padding: 8px;
+    border-radius: 10px;
+}
+
+#totalDetalle {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #666;
+    line-height: 1.4;
+}
+
+.form-section {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.form-section h3 {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.02);
+}
+
+#btnReiniciar {
+    background: linear-gradient(135deg, #ff9800 0%, #f44336 100%);
+    margin-top: 10px;
+}
+
+.historial {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow-x: auto;
+}
+
+.historial h3 {
+    margin-bottom: 12px;
+    font-size: 1rem;
+}
+
+.tabla-historial {
+    width: 100%;
+    font-size: 12px;
+    min-width: 500px;
+}
+
+.fila {
+    display: flex;
+    border-bottom: 1px solid #eee;
+    padding: 8px 0;
+}
+
+.cabecera {
+    background: #f5f5f5;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.col-fecha { width: 80px; }
+.col-ingreso { width: 70px; }
+.col-fijos { width: 60px; }
+.col-variables { width: 70px; }
+.col-ahorro { width: 60px; }
+.col-saldo { width: 70px; }
+
+.col-fecha, .col-ingreso, .col-fijos, .col-variables, .col-ahorro, .col-saldo {
+    padding: 4px 6px;
+    text-align: center;
+}
+
+.vacio {
+    text-align: center;
+    color: #999;
+    padding: 20px;
+}
+
+.saldo-negativo {
+    color: red;
+    font-weight: bold;
+}
+
+.saldo-positivo {
+    color: green;
+}
+
+#alertaTexto {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+small {
+    display: block;
+    margin-top: 4px;
+}
